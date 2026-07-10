@@ -6,13 +6,13 @@ readme = "README.md"
 authors = [
     { name = "ivonr7", email = "imv@sfu.ca" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 dependencies = [
-    "marimo>=0.23.13",
-    "matplotlib>=3.11.0",
-    "numba>=0.66.0",
-    "numpy>=2.4.6",
-    "scipy>=1.18.0",
+    "marimo",
+    "matplotlib",
+    "numba",
+    "numpy",
+    "scipy",
 ]
 
 [build-system]
