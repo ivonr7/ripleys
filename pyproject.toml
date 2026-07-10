@@ -18,6 +18,9 @@ dependencies = [
 out-of-core = [
     "dask>=2026.7.0",
 ]
+dev = [
+    "pytest>=9.1.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.11.5,<0.12.0"]
