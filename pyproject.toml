@@ -1,7 +1,7 @@
 [project]
 name = "ripleys-cross"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simple package to efficientlly compute ripleys cross with numba"
 readme = "README.md"
 authors = [
     { name = "ivonr7", email = "imv@sfu.ca" }
@@ -12,7 +12,11 @@ dependencies = [
     "matplotlib",
     "numba",
     "numpy",
-    "scipy",
+]
+
+[project.optional-dependencies]
+out-of-core = [
+    "dask>=2026.7.0",
 ]
 
 [build-system]
