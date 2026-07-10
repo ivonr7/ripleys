@@ -2,12 +2,8 @@ import numba as nb
 import numpy as np
 
 
-@nb.guvectorize(
-    [(nb.float32[:, :], nb.float32[:, :], nb.float32[:], nb.int64[:, :])],
-    "(n,m),(l,m), (k) -> (n,k)",
-    target="parallel",
-)
-def k_cross(X: np.ndarray, Y: np.ndarray, radii: np.ndarray, out: np.ndarray):
+@nb.njit(parallel=True)
+def k_cross(X: np.ndarray, Y: np.ndarray, radii: np.ndarray):
     """
     Compute K-cross
     Between 2 point clouds
@@ -16,22 +12,27 @@ def k_cross(X: np.ndarray, Y: np.ndarray, radii: np.ndarray, out: np.ndarray):
     """
     n = X.shape[0]
     m = X.shape[1]
+    l = Y.shape[0]
     k = radii.shape[0]
+    out = np.zeros(shape=(n, k), dtype=np.int64)
+    t = n * l
 
-    for i in range(n):
+    for i in nb.prange(t):
+        y = i // l
+        x = i % l
         for r_idx in range(k):
-            out[i, r_idx] = 0
+            out[y, r_idx] = 0
 
-        for j in range(Y.shape[0]):
-            dist = 0.0
+        dist = 0.0
 
-            for feature_idx in range(m):
-                diff = (X[i, feature_idx] - Y[j, feature_idx]) ** 2
-                dist += diff
+        for feature_idx in range(m):
+            diff = (X[y, feature_idx] - Y[x, feature_idx]) ** 2
+            dist += diff
 
-            for r_idx in range(k):
-                if dist < radii[r_idx] ** 2:
-                    out[i, r_idx] += 1
+        for r_idx in range(k):
+            if dist < radii[r_idx] ** 2:
+                out[y, r_idx] += 1
+    return out
 
 
 @nb.guvectorize(
