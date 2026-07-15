@@ -1,8 +1,9 @@
 import numba as nb
 import numpy as np
+from scipy.spatial import KDTree
 
 
-@nb.njit(parallel=True)
+@nb.njit(parallel=True, fastmath=True)
 def k_cross(X: np.ndarray, Y: np.ndarray, radii: np.ndarray):
     """
     Compute K-cross
