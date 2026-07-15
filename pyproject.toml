@@ -1,5 +1,5 @@
 [project]
-name = "ripleys-cross"
+name = "ripleys"
 version = "0.1.0"
 description = "Simple package to efficientlly compute ripleys cross with numba"
 readme = "README.md"
